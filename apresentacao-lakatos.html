@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Estrutura da Ciência: Os Programas de Pesquisa de Lakatos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css">
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #f39c12;
+            --success-color: #27ae60;
+            --danger-color: #e74c3c;
+            --dark-bg: #1a1a2e;
+            --light-text: #eaeaea;
+        }
+
+        .reveal {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .reveal h1 {
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-size: 2.5em;
+            margin-bottom: 0.5em;
+        }
+
+        .reveal h2 {
+            color: var(--secondary-color);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            font-size: 1.8em;
+            margin-bottom: 0.8em;
+        }
+
+        .reveal ul {
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        .reveal li {
+            margin-bottom: 0.5em;
+        }
+
+        .visual-container {
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            min-height: 200px;
+        }
+
+        .core-structure {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+        }
+
+        .core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.6);
+            z-index: 3;
+        }
+
+        .belt {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            border: 3px solid var(--secondary-color);
+            border-radius: 50%;
+            opacity: 0.7;
+            z-index: 2;
+        }
+
+        .outer-belt {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px;
+            height: 280px;
+            border: 2px dashed var(--primary-color);
+            border-radius: 50%;
+            opacity: 0.5;
+            z-index: 1;
+        }
+
+        .tug-of-war {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .side {
+            flex: 1;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .left-side {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .right-side {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .middle {
+            flex: 1;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 20px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .shield-icon {
+            font-size: 80px;
+            margin: 20px 0;
+        }
+
+        .lock-icon {
+            font-size: 80px;
+            margin: 20px 0;
+        }
+
+        .signs {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+
+        .sign {
+            padding: 30px;
+            border-radius: 15px;
+            flex: 1;
+            margin: 0 10px;
+        }
+
+        .negative-sign {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            border: 3px solid #fff;
+        }
+
+        .positive-sign {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            border: 3px solid #fff;
+        }
+
+        .chart {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 40px;
+            height: 200px;
+            margin: 30px 0;
+        }
+
+        .bar {
+            width: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .bar-fill {
+            width: 100%;
+            border-radius: 10px 10px 0 0;
+            transition: height 2s ease;
+        }
+
+        .progressive {
+            background: linear-gradient(180deg, #27ae60 0%, #229954 100%);
+            height: 180px;
+            animation: growUp 2s ease;
+        }
+
+        .degenerative {
+            background: linear-gradient(180deg, #e74c3c 0%, #c0392b 100%);
+            height: 80px;
+            animation: shrink 2s ease;
+        }
+
+        @keyframes growUp {
+            from { height: 0; }
+            to { height: 180px; }
+        }
+
+        @keyframes shrink {
+            from { height: 120px; }
+            to { height: 80px; }
+        }
+
+        .balance {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        .scale-side {
+            padding: 30px;
+            border-radius: 15px;
+            flex: 1;
+            margin: 0 20px;
+            text-align: center;
+        }
+
+        .approved {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            transform: translateY(-20px);
+        }
+
+        .rejected {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            transform: translateY(20px);
+        }
+
+        .pillars {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            margin: 30px 0;
+        }
+
+        .pillar {
+            width: 120px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .pillar-popper {
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pillar-lakatos {
+            background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pillar-kuhn {
+            background: linear-gradient(180deg, #f093fb 0%, #f5576c 100%);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timeline {
+            position: relative;
+            height: 100px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            border-radius: 50px;
+            margin: 30px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mirror-icon {
+            font-size: 80px;
+            margin: 20px 0;
+        }
+
+        .highlight {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .subtitle {
+            font-size: 0.8em;
+            color: var(--light-text);
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+
+        .example {
+            background: rgba(74, 144, 226, 0.2);
+            padding: 15px;
+            border-left: 4px solid var(--primary-color);
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <!-- Slide Título -->
+            <section>
+                <h1>A Estrutura da Ciência</h1>
+                <h2>Os Programas de Pesquisa de Lakatos</h2>
+                <div class="visual-container">
+                    <div class="core-structure">
+                        <div class="outer-belt"></div>
+                        <div class="belt"></div>
+                        <div class="core">NÚCLEO</div>
+                    </div>
+                </div>
+                <p class="subtitle">Uma abordagem estrutural para entender o progresso científico</p>
+            </section>
+
+            <!-- Slide 1: O Problema -->
+            <section>
+                <h2>O Problema: Por que precisamos de Lakatos?</h2>
+                <ul>
+                    <li>A tensão entre <span class="highlight">Indutivismo</span> e <span class="highlight">Falsificacionismo</span></li>
+                    <li><strong>Popper:</strong> Falsificar uma teoria é simples demais (Conjectura → Refutação)</li>
+                    <li><strong>Realidade Histórica:</strong> Teorias complexas não morrem com um único erro</li>
+                    <li><strong>A Proposta:</strong> Teorias são "Estruturas" organizadas, não frases isoladas</li>
+                </ul>
+                <div class="visual-container">
+                    <div class="tug-of-war">
+                        <div class="side left-side">
+                            <div>📊</div>
+                            <strong>Indutivismo</strong>
+                            <div class="subtitle">Coleta de Dados</div>
+                        </div>
+                        <div class="middle">
+                            <div>🏗️</div>
+                            <strong>LAKATOS</strong>
+                            <div class="subtitle">Estrutura Robusta</div>
+                        </div>
+                        <div class="side right-side">
+                            <div>❌</div>
+                            <strong>Popper</strong>
+                            <div class="subtitle">Refutação Rígida</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 2: Conceito de Programa de Pesquisa -->
+            <section>
+                <h2>O Conceito de "Programa de Pesquisa"</h2>
+                <ul>
+                    <li><strong>Definição:</strong> Uma estrutura teórica em camadas que guia a ciência</li>
+                    <li><strong>Analogia de Engenharia:</strong> Semelhante a uma Arquitetura de Sistema ou Framework</li>
+                    <li><strong>Objetivo:</strong> Orientar os cientistas sobre o que pesquisar e como proteger a teoria</li>
+                </ul>
+                <div class="visual-container">
+                    <div class="core-structure">
+                        <div class="outer-belt"></div>
+                        <div class="belt"></div>
+                        <div class="core">⚛️<br>NÚCLEO</div>
+                    </div>
+                    <p class="subtitle">Sistema em camadas: Núcleo protegido por anéis externos</p>
+                </div>
+            </section>
+
+            <!-- Slide 3: Núcleo Irredutível -->
+            <section>
+                <h2>O Núcleo Irredutível (Hard Core)</h2>
+                <ul>
+                    <li>O <span class="highlight">"Kernel"</span> do sistema: Hipóteses fundamentais e inegociáveis</li>
+                    <li><strong>Decisão Metodológica:</strong> Cientistas decidem não testar ou modificar o núcleo</li>
+                    <li><strong>Exemplos:</strong>
+                        <div class="example">
+                            <strong>Newton:</strong> Leis do Movimento + Gravitação
+                        </div>
+                        <div class="example">
+                            <strong>Copérnico:</strong> Heliocentrismo
+                        </div>
+                    </li>
+                </ul>
+                <div class="visual-container">
+                    <div class="lock-icon">🔒</div>
+                    <p class="subtitle">Parte intocável e central do sistema</p>
+                </div>
+            </section>
+
+            <!-- Slide 4: Cinturão Protetor -->
+            <section>
+                <h2>O Cinturão Protetor (Protective Belt)</h2>
+                <ul>
+                    <li>A <span class="highlight">camada flexível:</span> Hipóteses auxiliares, condições iniciais, modelos de instrumentos</li>
+                    <li><strong>Função:</strong> Absorver o impacto das refutações para proteger o Núcleo</li>
+                    <li><strong>Dinâmica:</strong> É aqui que ocorrem os ajustes, "patches" e modificações</li>
+                    <li><strong>Exemplo:</strong> Adicionar epiciclos ou assumir erro no telescópio para salvar a teoria</li>
+                </ul>
+                <div class="visual-container">
+                    <div class="shield-icon">🛡️</div>
+                    <p class="subtitle">Camada de software (drivers/plugins) ao redor do núcleo central</p>
+                </div>
+            </section>
+
+            <!-- Slide 5: Heurísticas -->
+            <section>
+                <h2>As Heurísticas: O Guia do Programador</h2>
+                <div style="text-align: left;">
+                    <h3 style="color: var(--danger-color);">🚫 Heurística Negativa (O que NÃO fazer):</h3>
+                    <ul>
+                        <li>Proibido atacar o Núcleo Irredutível</li>
+                        <li>Redireciona as críticas para o Cinturão Protetor</li>
+                    </ul>
+                    
+                    <h3 style="color: var(--success-color); margin-top: 30px;">🧭 Heurística Positiva (O que FAZER):</h3>
+                    <ul>
+                        <li>Um "Roadmap" de pesquisa</li>
+                        <li>Sugestões de como sofisticar o modelo (ex: "tratar planetas como esferas, não pontos")</li>
+                    </ul>
+                </div>
+                <div class="visual-container">
+                    <div class="signs">
+                        <div class="sign negative-sign">
+                            <div style="font-size: 50px;">🚫</div>
+                            <strong>PROIBIDO</strong>
+                        </div>
+                        <div class="sign positive-sign">
+                            <div style="font-size: 50px;">🧭</div>
+                            <strong>CAMINHO</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Progressivo vs Degenerescente -->
+            <section>
+                <h2>Critério de Sucesso: Progressivo vs. Degenerescente</h2>
+                <div style="text-align: left;">
+                    <h3 style="color: var(--success-color);">📈 Programa Progressivo:</h3>
+                    <ul>
+                        <li>Leva à descoberta de fatos novos (previsões confirmadas)</li>
+                        <li><strong>Ex:</strong> Descoberta de Netuno pela teoria newtoniana</li>
+                    </ul>
+                    
+                    <h3 style="color: var(--danger-color); margin-top: 20px;">📉 Programa Degenerescente:</h3>
+                    <ul>
+                        <li>Apenas "salva as aparências" com ajustes ad hoc</li>
+                        <li>Não gera novas previsões, apenas corre atrás dos erros</li>
+                    </ul>
+                </div>
+                <div class="visual-container">
+                    <div class="chart">
+                        <div class="bar">
+                            <div class="bar-fill progressive"></div>
+                            <div style="margin-top: 10px;"><strong>Progressivo</strong></div>
+                        </div>
+                        <div class="bar">
+                            <div class="bar-fill degenerative"></div>
+                            <div style="margin-top: 10px;"><strong>Degenerescente</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Regras do Jogo -->
+            <section>
+                <h2>Regras do Jogo: O que é Científico?</h2>
+                <div style="text-align: left;">
+                    <h3 style="color: var(--success-color);">✅ Modificações Aceitáveis:</h3>
+                    <ul>
+                        <li>Devem ser testáveis independentemente</li>
+                        <li>Devem ter potencial para prever novos fatos</li>
+                    </ul>
+                    
+                    <h3 style="color: var(--danger-color); margin-top: 20px;">❌ Modificações Inaceitáveis (Ad Hoc):</h3>
+                    <ul>
+                        <li>Explicações que só servem para aquele caso específico</li>
+                        <li>"O planeta se move assim porque quer"</li>
+                    </ul>
+                </div>
+                <div class="visual-container">
+                    <div class="balance">
+                        <div class="scale-side approved">
+                            <div style="font-size: 50px;">✅</div>
+                            <strong>Criatividade Testável</strong>
+                            <div class="subtitle">APROVADO</div>
+                        </div>
+                        <div style="font-size: 60px;">⚖️</div>
+                        <div class="scale-side rejected">
+                            <div style="font-size: 50px;">❌</div>
+                            <strong>Gambiarra/Ad Hoc</strong>
+                            <div class="subtitle">REJEITADO</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 8: Lakatos vs Gigantes -->
+            <section>
+                <h2>Lakatos vs. Gigantes (Popper e Kuhn)</h2>
+                <div style="text-align: left;">
+                    <h3 style="color: var(--primary-color);">⚡ Contra Popper:</h3>
+                    <ul>
+                        <li>A falsificação não é automática; é contextual</li>
+                        <li>O "erro" não mata o núcleo imediatamente</li>
+                    </ul>
+                    
+                    <h3 style="color: var(--secondary-color); margin-top: 20px;">🤝 Com (e Contra) Kuhn:</h3>
+                    <ul>
+                        <li><strong>Concorda:</strong> Existe continuidade e tenacidade (tradição)</li>
+                        <li><strong>Discorda:</strong> A mudança deve ter critérios racionais (progresso), não apenas sociais</li>
+                    </ul>
+                </div>
+                <div class="visual-container">
+                    <div class="pillars">
+                        <div class="pillar pillar-popper">POPPER</div>
+                        <div class="pillar pillar-lakatos">LAKATOS</div>
+                        <div class="pillar pillar-kuhn">KUHN</div>
+                    </div>
+                    <p class="subtitle">Lakatos faz a ponte entre a lógica rígida e a história sociológica</p>
+                </div>
+            </section>
+
+            <!-- Slide 9: Limitações e Conclusão -->
+            <section>
+                <h2>Limitações e Conclusão</h2>
+                <ul>
+                    <li><strong>O problema do tempo:</strong> Só sabemos se um programa venceu olhando para trás (retrospectiva)</li>
+                    <li><strong>Persistência Racional:</strong> Justifica trabalhar em teorias com problemas, desde que o "roadmap" seja promissor</li>
+                    <li><strong>Resumo:</strong> <span class="highlight">Ciência = Estrutura + Histórico de Previsões Novas</span></li>
+                </ul>
+                <div class="visual-container">
+                    <div class="mirror-icon">🔍</div>
+                    <div class="timeline">
+                        <strong>LINHA DO TEMPO EVOLUTIVA DA CIÊNCIA</strong>
+                    </div>
+                    <p class="subtitle">Olhando para o passado para entender o progresso</p>
+                </div>
+            </section>
+
+            <!-- Slide Final -->
+            <section>
+                <h1>Obrigado!</h1>
+                <h2>Perguntas?</h2>
+                <div class="visual-container">
+                    <div class="core-structure">
+                        <div class="outer-belt"></div>
+                        <div class="belt"></div>
+                        <div class="core">💡</div>
+                    </div>
+                </div>
+                <p class="subtitle">Imre Lakatos (1922-1974)</p>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            transition: 'slide',
+            transitionSpeed: 'default',
+            backgroundTransition: 'fade',
+            controls: true,
+            progress: true,
+            center: true,
+            slideNumber: true,
+            keyboard: true,
+            overview: true,
+            touch: true,
+            loop: false,
+            rtl: false,
+            fragments: true,
+            embedded: false,
+            help: true,
+            showNotes: false,
+            autoPlayMedia: null,
+            preloadIframes: null,
+            mouseWheel: false,
+            hideInactiveCursor: true,
+            hideCursorTime: 5000,
+            width: 1280,
+            height: 720,
+            margin: 0.04,
+            minScale: 0.2,
+            maxScale: 2.0
+        });
+    </script>
+</body>
+</html>
